@@ -240,6 +240,7 @@ mcp-trino
 | TRINO_QUERY_TIMEOUT    | Query timeout in seconds          | 30        |
 | MCP_TRANSPORT          | Transport method (stdio/http)     | stdio     |
 | MCP_PORT               | HTTP port for http transport      | 8080      |
+| MCP_STATELESS          | Serve streamable HTTP without sessions | false |
 | MCP_HOST               | Host for HTTP callbacks           | localhost |
 | MCP_URL                | Public base URL of MCP server (used for OAuth metadata and client discovery); required for remote deployments | http://localhost:8080 |
 | OAUTH_ENABLED    | Enable OAuth authentication | false |

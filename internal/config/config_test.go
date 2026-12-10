@@ -355,3 +355,23 @@ func TestNewTrinoConfigReadsCredentialsFromEnv(t *testing.T) {
 		t.Fatalf("Password = %q, want env-pass", cfg.Password)
 	}
 }
+
+func TestStatelessHTTP(t *testing.T) {
+	t.Setenv("OAUTH_ENABLED", "false")
+	t.Setenv("MCP_STATELESS", "true")
+	cfg, err := NewTrinoConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !cfg.StatelessHTTP {
+		t.Error("expected StatelessHTTP true")
+	}
+	t.Setenv("MCP_STATELESS", "")
+	cfg, err = NewTrinoConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.StatelessHTTP {
+		t.Error("expected StatelessHTTP false by default")
+	}
+}

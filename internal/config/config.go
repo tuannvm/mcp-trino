@@ -27,6 +27,7 @@ type TrinoConfig struct {
 
 	// OAuth mode configuration
 	OAuthEnabled  bool   // Enable OAuth 2.1 authentication
+	StatelessHTTP bool   // Serve streamable HTTP without MCP sessions
 	OAuthMode     string // OAuth operational mode: "native" or "proxy"
 	OAuthProvider string // OAuth provider: "hmac", "okta", "google", "azure"
 	JWTSecret     string // JWT signing secret for HMAC provider
@@ -68,6 +69,7 @@ func NewTrinoConfigWithVersion(version string) (*TrinoConfig, error) {
 
 	// OAuth configuration - OAUTH_ENABLED is the single source of truth
 	oauthEnabled, _ := strconv.ParseBool(resolveEnv("OAUTH_ENABLED", "false"))
+	statelessHTTP, _ := strconv.ParseBool(resolveEnv("MCP_STATELESS", "false"))
 	oauthMode := strings.ToLower(resolveEnv("OAUTH_MODE", "native"))
 	oauthProvider := strings.ToLower(resolveEnv("OAUTH_PROVIDER", "hmac"))
 	jwtSecret := resolveEnv("JWT_SECRET", "")
@@ -214,6 +216,7 @@ func NewTrinoConfigWithVersion(version string) (*TrinoConfig, error) {
 		QueryTimeout:        queryTimeout,
 		MaxRows:             maxRows,
 		OAuthEnabled:        oauthEnabled,
+		StatelessHTTP:       statelessHTTP,
 		OAuthMode:           oauthMode,
 		OAuthProvider:       oauthProvider,
 		JWTSecret:           jwtSecret,
